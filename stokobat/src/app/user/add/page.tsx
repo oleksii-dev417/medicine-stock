@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import DashboardLayout from "../../dashboard/layout";
 import { useForm, SubmitHandler } from 'react-hook-form';
@@ -61,83 +61,85 @@ const Page: React.FC<FormData> = () => {
                 <h1 className="text-2xl font-semibold mt-1 ml-2">Tambah Data User</h1>
             </div>
 
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <div className='flex flex-row mb-5'>
-                    <div className="w-1/3 mr-5">
-                        <TextField
-                            id="name"
-                            label="Name"
-                            variant="outlined"
-                            fullWidth
-                            error={!!errors.name}
-                            helperText={errors.name && "Name is required"}
-                            {...register('name', { required: true })}
-                        />
+            <div className='ml-7'>
+                <form onSubmit={handleSubmit(onSubmit)}>
+                    <div className='flex flex-row mb-5'>
+                        <div className="w-1/3 mr-5">
+                            <TextField
+                                id="name"
+                                label="Name"
+                                variant="outlined"
+                                fullWidth
+                                error={!!errors.name}
+                                helperText={errors.name && "Name is required"}
+                                {...register('name', { required: true })}
+                            />
+                        </div>
+                        <div className="w-1/3">
+                            <TextField
+                                id="role"
+                                label="Role"
+                                variant="outlined"
+                                fullWidth
+                                error={!!errors.role}
+                                helperText={errors.role && "Role is required"}
+                                {...register('role', { required: true })}
+                            />
+                        </div>
+                    </div>
+                    <div className='flex flex-row mb-5'>
+                        <div className="w-1/3 mr-5">
+                            <TextField
+                                id="email"
+                                label="Email"
+                                type='email'
+                                variant="outlined"
+                                fullWidth
+                                error={!!errors.email}
+                                helperText={errors.email && "Email is required"}
+                                {...register('email', { required: true })}
+                            />
+                        </div>
+                        <div className="w-1/3">
+                            <TextField
+                                id="password"
+                                label="password"
+                                variant="outlined"
+                                type='password'
+                                fullWidth
+                                error={!!errors.password}
+                                helperText={errors.password && "password is required"}
+                                {...register('password', { required: true })}
+                            />
+                        </div>
                     </div>
                     <div className="w-1/3">
                         <TextField
-                            id="role"
-                            label="Role"
-                            variant="outlined"
-                            fullWidth
-                            error={!!errors.role}
-                            helperText={errors.role && "Role is required"}
-                            {...register('role', { required: true })}
-                        />
-                    </div>
-                </div>
-                <div className='flex flex-row mb-5'>
-                    <div className="w-1/3 mr-5">
-                        <TextField
-                            id="email"
-                            label="Email"
-                            type='email'
-                            variant="outlined"
-                            fullWidth
-                            error={!!errors.email}
-                            helperText={errors.email && "Email is required"}
-                            {...register('email', { required: true })}
-                        />
-                    </div>
-                    <div className="w-1/3">
-                        <TextField
-                            id="password"
-                            label="password"
+                            id="confPassword"
+                            label="confirm Password"
                             variant="outlined"
                             type='password'
                             fullWidth
-                            error={!!errors.password}
-                            helperText={errors.password && "password is required"}
-                            {...register('password', { required: true })}
+                            error={!!errors.confPassword}
+                            helperText={errors.confPassword && "confirm password is required"}
+                            {...register('confPassword', { required: true })}
                         />
                     </div>
-                </div>
-                <div className="w-1/3">
-                    <TextField
-                        id="confPassword"
-                        label="confirm Password"
-                        variant="outlined"
-                        type='password'
-                        fullWidth
-                        error={!!errors.confPassword}
-                        helperText={errors.confPassword && "confirm password is required"}
-                        {...register('confPassword', { required: true })}
-                    />
-                </div>
-                <div className="mt-8">
-                    <Button
-                        size='large'
-                        className='w-1/6'
-                        type="submit"
-                        variant="contained"
-                        color="primary"
-                        disabled={loading}
-                        style={{ textTransform: 'none' }}
-                    >
-                        {loading ? 'Loading...' : 'Tambah'}
-                    </Button>
-                </div>
-            </form>
+                    <div className="mt-8">
+                        <Button
+                            size='large'
+                            className='w-1/6'
+                            type="submit"
+                            variant="contained"
+                            color="primary"
+                            disabled={loading}
+                            style={{ textTransform: 'none' }}
+                        >
+                            {loading ? 'Loading...' : 'Tambah'}
+                        </Button>
+                    </div>
+                </form>
+            </div>
         </DashboardLayout>
     );
 };
