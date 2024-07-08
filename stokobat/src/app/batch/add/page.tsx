@@ -86,7 +86,7 @@ const Page: React.FC<FormData> = () => {
                 <IconButton onClick={() => router.back()}>
                     <ArrowBack />
                 </IconButton>
-                <h1 className="text-2xl font-semibold mt-1 ml-2">Tambah Data Kategori</h1>
+                <h1 className="text-2xl font-semibold mt-1 ml-2">Tambah Data Batch</h1>
             </div>
 
             <div className='ml-7'>
