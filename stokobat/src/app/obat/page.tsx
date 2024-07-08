@@ -10,7 +10,7 @@ import { fetchObat, fetchObatDelete } from '@/services';
 import useStore, { User } from '@/store/useStore'
 import { Table, TablePagination, TableHead, TableRow, TableCell, TableBody, CircularProgress, Button, Alert, AlertTitle, TextField } from '@mui/material';
 import { toast } from 'react-hot-toast';
-
+import dayjs, { Dayjs } from 'dayjs';
 interface dataResponse {
     message: string
 }
@@ -84,6 +84,10 @@ const Page: React.FC = () => {
         item.nama_obat.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
+    const formattedDate = (dateString: string) => {
+        return dayjs(dateString).format('DD MMMM YYYY');
+    };
+
     return (
         <DashboardLayout>
               {
@@ -134,7 +138,7 @@ const Page: React.FC = () => {
                                 <TableCell>{item.kategori.nama}</TableCell>
                                 <TableCell>{item.stok}</TableCell>
                                 <TableCell>{item.harga}</TableCell>
-                                <TableCell>{item.tanggal_kadaluarsa}</TableCell>
+                                <TableCell>{formattedDate(item.tanggal_kadaluarsa)}</TableCell>
                                 <TableCell>{item.user.name} | {item.user.role}</TableCell>
                                 <TableCell>
                                     <div className='flex flex-row justify-center'>
